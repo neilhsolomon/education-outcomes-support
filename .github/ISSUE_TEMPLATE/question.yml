@@ -1,0 +1,20 @@
+name: Ask a question
+description: A question about the site, the API or the MCP server.
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: "Issues here are public. Never include your name, email, student records or other personal details."
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: This issue has no personal details.
+          required: true

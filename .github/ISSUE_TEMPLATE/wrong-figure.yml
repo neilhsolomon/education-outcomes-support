@@ -1,0 +1,29 @@
+name: Report a wrong figure
+description: A figure on the site or from the API differs from the government file it cites.
+title: "Wrong figure: "
+labels: ["wrong-figure"]
+body:
+  - type: markdown
+    attributes:
+      value: "Issues here are public. Never include your name, email, student records or other personal details."
+  - type: input
+    id: page
+    attributes:
+      label: Page address or API call
+      placeholder: https://learn.fromhereanywhere.com/programs/...
+    validations:
+      required: true
+  - type: textarea
+    id: figure
+    attributes:
+      label: The figure we show, and the figure in the source
+      description: Name the government file, its year and the row if you can.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: This issue has no personal details.
+          required: true

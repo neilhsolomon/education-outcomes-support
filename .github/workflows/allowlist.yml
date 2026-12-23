@@ -1,0 +1,25 @@
+# Text only (owner, Dec 23, 2026): this repository may hold only the files below. No code, data or formulas.
+# Runs with a read-only token and no secrets.
+name: allowlist
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Only the allowed files
+        run: |
+          allowed="README.md
+          llms-install.md
+          SECURITY.md
+          .github/ISSUE_TEMPLATE/config.yml
+          .github/ISSUE_TEMPLATE/wrong-figure.yml
+          .github/ISSUE_TEMPLATE/question.yml
+          .github/workflows/allowlist.yml"
+          extra=$(git ls-files | grep -vxF -f <(echo "$allowed" | sed 's/^ *//'))
+          if [ -n "$extra" ]; then echo "Not allowed in this repository:"; echo "$extra"; exit 1; fi
+          echo "Only allowed files present."

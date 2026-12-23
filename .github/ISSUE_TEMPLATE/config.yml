@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem (private)
+    url: https://github.com/neilhsolomon/education-outcomes-support/security/advisories/new
+    about: Report security problems privately, never in a public issue.
+  - name: Method and sources
+    url: https://learn.fromhereanywhere.com/methodology/
+    about: How every figure is worked out, with its source.
