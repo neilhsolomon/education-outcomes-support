@@ -20,6 +20,6 @@ jobs:
           .github/ISSUE_TEMPLATE/wrong-figure.yml
           .github/ISSUE_TEMPLATE/question.yml
           .github/workflows/allowlist.yml"
-          extra=$(git ls-files | grep -vxF -f <(echo "$allowed" | sed 's/^ *//'))
+          extra=$(git ls-files | grep -vxF -f <(echo "$allowed" | sed 's/^ *//') || true)
           if [ -n "$extra" ]; then echo "Not allowed in this repository:"; echo "$extra"; exit 1; fi
           echo "Only allowed files present."
